@@ -4,8 +4,7 @@ Reza's design, 2026-11-30. Mockups were built in chat.
 
 ## Layout (one shared 576x288 display, zero padding)
 - Top: title of the current conversation (its first line), centered. Nothing else: no dot bar (removed 2026-11-30).
-- Left pane: the transcript, with a thin vertical scroll bar on its left edge (top = oldest, bottom = newest, like the phone app).
-- Right pane: the focused tool call, opened one level.
+- One full-width screen, no split (decided 2026-11-30: both eyes see the same single image, and halving the width costs too much). The current level fills the screen, with a thin vertical scroll bar on its left edge (top = oldest, bottom = newest, like the phone app).
 
 ## Conversations and archive (decided 2026-11-30)
 - R1 ring swipe moves to the next/previous conversation; switching changes the title and everything on screen. The temple swipe stays for scrolling.
@@ -29,10 +28,9 @@ Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai
 
 ## The whole logic
 - Swipe down/up: move through the current level. The cursor stops on each tool call (anything diggable) in the current 10-line page; when none are left, it jumps a whole page (10 lines).
-- Focusing a tool call auto-previews it one level deep in the right pane. No tap needed.
-- Dig (tap): enter the focused item. The right pane shows that level in 10-line pages; the same swipe rule applies at every depth. Depth is unlimited because only one level renders.
+- Dig (tap): enter the focused item. It replaces the screen with that level in 10-line pages; the same swipe rule applies at every depth. Depth is unlimited because only one level renders.
 - Back (double tap): pop one level. At the root it does nothing.
-- Breadcrumb at the top of the right pane: `› … › parent › current  page/total`; older levels collapse to `…`.
+- Breadcrumb in the title line when dug in: `› … › parent › current  page/total`; older levels collapse to `…`.
 - Errors (failed tool calls) are open by default.
 - Long lines wrap; never truncate with an ellipsis. No sideways scrolling.
 
@@ -44,7 +42,7 @@ Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai
 - Live stream (text and tool calls): native text, 10 lines, instant updates; depth 1 only, each tool call as a one-line summary.
 - Everything deeper is image pages, with no depth limit. Dug-into pages (diffs, files, long output): our own 12px font rendered as image tiles (four 288x144 tiles fill the screen), 24 lines by about 96 characters. Each page costs roughly a second to draw, fine for paging, not for streaming.
 - Very long output can still hand off to the phone.
-- Reuse from this fork: scrollBar(), the split layout, the one-line collapse of finished tool calls.
+- Reuse from this fork: scrollBar(), the one-line collapse of finished tool calls.
 
 ## Thinking (checked 2026-11-30)
 - Claude 5 models return thinking blocks empty by default ("omitted"). Asking for display "summarized" returns a readable summary; Claude Code's setting is showThinkingSummaries. So we show the real summary, no clipping. Verify it arrives in the CLI's stream-json on the box.
@@ -55,7 +53,7 @@ Keep (do not reinvent):
 - backend sessions store and manager, SSE event stream (events.ts), bearer-token auth.
 - even-toolkit helpers: scroll bar, line and separator builders, highlight movement; the one-line collapse of finished tool calls.
 Drop:
-- The sidebar session list (splitView.ts left column, the session picker screens): replaced by title plus ring swipe.
+- The sidebar session list (splitView.ts and its split layout, the session picker screens): replaced by title plus ring swipe.
 - OpenAI Whisper (backend/src/transcribe.ts, audio upload): speech-to-text moves to the Nothing Phone.
 - dev.sh's Mac, brew, cloudflared tunnel and QR code: Tailscale replaces them.
 - truncate-with-ellipsis helpers: the spec wraps instead.
