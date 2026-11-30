@@ -23,7 +23,7 @@ Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai
 
 ## Gestures
 - Inputs: temple L and R and the R1 ring each report tap, double tap, swipe up/down, tagged by source; head motion (IMU) is available too.
-- No true holds: events are discrete. A combo is two events from different sources within a short window (e.g. ring tap plus temple swipe).
+- Inputs also include long press and long press release (listed by the simulator, v0.9), so holds exist: e.g. hold the ring, tilt the head. A combo can also be two events from different sources within a short window.
 - Head motion: counts only when armed by a ring tap (about a 2 second window, length tunable); tilts outside the window are ignored, so walking and turning cause no false triggers.
 - Our app timestamps every event, so custom gestures (sequences, timed combos, per-source meanings) are ours to define in one gesture table. Each timing window delays the plain gesture it shares a prefix with, so keep the table small.
 
@@ -45,3 +45,23 @@ Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai
 - Everything deeper is image pages, with no depth limit. Dug-into pages (diffs, files, long output): our own 12px font rendered as image tiles (four 288x144 tiles fill the screen), 24 lines by about 96 characters. Each page costs roughly a second to draw, fine for paging, not for streaming.
 - Very long output can still hand off to the phone.
 - Reuse from this fork: scrollBar(), the split layout, the one-line collapse of finished tool calls.
+
+## Thinking (checked 2026-11-30)
+- Claude 5 models return thinking blocks empty by default ("omitted"). Asking for display "summarized" returns a readable summary; Claude Code's setting is showThinkingSummaries. So we show the real summary, no clipping. Verify it arrives in the CLI's stream-json on the box.
+
+## Fork study: keep, drop, add (2026-11-30)
+Keep (do not reinvent):
+- backend/src/sessions/claudeProc.ts: drives the claude CLI in stream-json, rides the Max subscription, resume.
+- backend sessions store and manager, SSE event stream (events.ts), bearer-token auth.
+- even-toolkit helpers: scroll bar, line and separator builders, highlight movement; the one-line collapse of finished tool calls.
+Drop:
+- The sidebar session list (splitView.ts left column, the session picker screens): replaced by title plus ring swipe.
+- OpenAI Whisper (backend/src/transcribe.ts, audio upload): speech-to-text moves to the Nothing Phone.
+- dev.sh's Mac, brew, cloudflared tunnel and QR code: Tailscale replaces them.
+- truncate-with-ellipsis helpers: the spec wraps instead.
+Add:
+- Thinking events (claudeProc.ts ignores them today), step grouping between text blocks, subagent nesting via the parent tool call, archive state, the gesture table.
+
+## Simulator (running on the box)
+- Even's simulator v0.9.5 under a virtual display, loading the fork's frontend (vite :5173) and backend (:8787), all bound to localhost.
+- Its automation API (:9898) sends up, down, click, double click, long press and returns 576x288 screenshots, so Claude can drive and check the HUD itself. Start script: ~/scratch/g2/sim-up.sh (claude user).
