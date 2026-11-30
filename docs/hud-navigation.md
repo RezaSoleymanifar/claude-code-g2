@@ -8,11 +8,22 @@ Reza's design, 2026-11-30. Mockups were built in chat.
 - Right pane: the focused tool call, opened one level.
 
 ## Conversations and archive (decided 2026-11-30)
-- One swipe moves to the next/previous conversation; switching changes the title and everything on screen.
+- R1 ring swipe moves to the next/previous conversation; switching changes the title and everything on screen. The temple swipe stays for scrolling.
 - Each conversation updates live and opens on its last message. If you had scrolled back up, it resumes from that remembered position instead.
-- Archive action: archives the current conversation; it leaves the swipe rotation.
-- Archive view: list of archived conversations, searchable. Opening one unarchives it and returns it to the rotation.
-- Keep the left vertical scroll bar.
+- One archive toggle: in the normal view it archives the current conversation (it leaves the rotation); in the archive view it unarchives it (it returns to the rotation).
+- Archive view: archived conversations, searchable, same layout.
+- The left vertical scroll bar stays, everywhere: one universal structure.
+
+## Universal message taxonomy (decided 2026-11-30)
+Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai, this fork) reduces to one shape, so the HUD is built on it and any client plugs in through an adapter:
+- Conversation = ordered turns. Turn = user message, then a run of two block kinds alternating:
+  - Text block: prose. Renders inline on the left.
+  - Step group: one self-updating line on the left (live status, collapses when done). Digging opens its steps on the right, each step updating live. A step is a tool call plus its result, or thinking; a step can hold its own steps (subagents), so dig is recursive.
+- Failed steps are open by default.
+
+## Gestures
+- Inputs: temple L and R and the R1 ring each report tap, double tap, swipe up/down, tagged by source; head motion (IMU) is available too.
+- Our app timestamps every event, so custom gestures (sequences, timed combos, per-source meanings) are ours to define in one gesture table. Each timing window delays the plain gesture it shares a prefix with, so keep the table small.
 
 ## The whole logic
 - Swipe down/up: move through the current level. The cursor stops on each tool call (anything diggable) in the current 10-line page; when none are left, it jumps a whole page (10 lines).
