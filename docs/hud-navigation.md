@@ -19,5 +19,10 @@ Reza's design, 2026-11-30. Mockups were built in chat.
 
 ## Constraints and reuse
 - The G2 temple only gives swipe up/down, tap, double tap. Conversation switching needs the R1 ring or a mode.
-- Firmware font is fixed (no font-size property). Padding goes to 0. Option for later: render a tiny custom font as up to four 288x144 images (tiles the full screen), only for static pages dug into, since image updates are slow and serial.
+- Firmware font is fixed: 27px lines, so 10 lines at zero padding, about 95 characters wide.
+
+## Rendering: text and images mixed (decided 2026-11-30)
+- Live stream (text and tool calls): native text, 10 lines, instant updates.
+- Dug-into pages (diffs, files, long output): our own 12px font rendered as image tiles (four 288x144 tiles fill the screen), 24 lines by about 96 characters. Each page costs roughly a second to draw, fine for paging, not for streaming.
+- Very long output can still hand off to the phone.
 - Reuse from this fork: scrollBar(), the split layout, the sliding session window (PR #1), the one-line collapse of finished tool calls.
