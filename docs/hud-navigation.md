@@ -3,10 +3,16 @@
 Reza's design, 2026-11-30. Mockups were built in chat.
 
 ## Layout (one shared 576x288 display, zero padding)
-- Top: title of the current conversation (its first line), centered, above a dot bar.
-- Dot bar: one dot per conversation, oldest left, newest right; current dot enlarged. Fixed-size trailing window (about 7 dots) that slides with the cursor. Switching conversation changes the title and everything on screen.
+- Top: title of the current conversation (its first line), centered. Nothing else: no dot bar (removed 2026-11-30).
 - Left pane: the transcript, with a thin vertical scroll bar on its left edge (top = oldest, bottom = newest, like the phone app).
 - Right pane: the focused tool call, opened one level.
+
+## Conversations and archive (decided 2026-11-30)
+- One swipe moves to the next/previous conversation; switching changes the title and everything on screen.
+- Each conversation updates live and opens on its last message. If you had scrolled back up, it resumes from that remembered position instead.
+- Archive action: archives the current conversation; it leaves the swipe rotation.
+- Archive view: list of archived conversations, searchable. Opening one unarchives it and returns it to the rotation.
+- Keep the left vertical scroll bar.
 
 ## The whole logic
 - Swipe down/up: move through the current level. The cursor stops on each tool call (anything diggable) in the current 10-line page; when none are left, it jumps a whole page (10 lines).
@@ -25,4 +31,4 @@ Reza's design, 2026-11-30. Mockups were built in chat.
 - Live stream (text and tool calls): native text, 10 lines, instant updates; depth 1 only, each tool call as a one-line summary.
 - Everything deeper is image pages, with no depth limit. Dug-into pages (diffs, files, long output): our own 12px font rendered as image tiles (four 288x144 tiles fill the screen), 24 lines by about 96 characters. Each page costs roughly a second to draw, fine for paging, not for streaming.
 - Very long output can still hand off to the phone.
-- Reuse from this fork: scrollBar(), the split layout, the sliding session window (PR #1), the one-line collapse of finished tool calls.
+- Reuse from this fork: scrollBar(), the split layout, the one-line collapse of finished tool calls.
