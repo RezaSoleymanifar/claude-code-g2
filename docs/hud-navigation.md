@@ -18,11 +18,13 @@ Reza's design, 2026-11-30. Mockups were built in chat.
 Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai, this fork) reduces to one shape, so the HUD is built on it and any client plugs in through an adapter:
 - Conversation = ordered turns. Turn = user message, then a run of two block kinds alternating:
   - Text block: prose. Renders inline on the left.
-  - Step group: one self-updating line on the left (live status, collapses when done). Digging opens its steps on the right, each step updating live. A step is a tool call plus its result, or thinking; a step can hold its own steps (subagents), so dig is recursive.
+  - Step group: one self-updating line on the left covering everything between two text blocks (thinking and tool calls alike). Digging opens a flat chain of events on the right, updating live, like the phone app. A thinking event shows an excerpt. A tool call event digs deeper (its input, its output, and a subagent's own chain).
 - Failed steps are open by default.
 
 ## Gestures
 - Inputs: temple L and R and the R1 ring each report tap, double tap, swipe up/down, tagged by source; head motion (IMU) is available too.
+- No true holds: events are discrete. A combo is two events from different sources within a short window (e.g. ring tap plus temple swipe).
+- Head motion: optional deliberate gesture only; walking and turning cause false triggers, so it is not the main chat switch.
 - Our app timestamps every event, so custom gestures (sequences, timed combos, per-source meanings) are ours to define in one gesture table. Each timing window delays the plain gesture it shares a prefix with, so keep the table small.
 
 ## The whole logic
