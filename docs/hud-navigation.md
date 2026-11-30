@@ -24,7 +24,7 @@ Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai
 ## Gestures
 - Inputs: temple L and R and the R1 ring each report tap, double tap, swipe up/down, tagged by source; head motion (IMU) is available too.
 - No true holds: events are discrete. A combo is two events from different sources within a short window (e.g. ring tap plus temple swipe).
-- Head motion: optional deliberate gesture only; walking and turning cause false triggers, so it is not the main chat switch.
+- Head motion: counts only when armed by a ring tap (about a 2 second window, length tunable); tilts outside the window are ignored, so walking and turning cause no false triggers.
 - Our app timestamps every event, so custom gestures (sequences, timed combos, per-source meanings) are ours to define in one gesture table. Each timing window delays the plain gesture it shares a prefix with, so keep the table small.
 
 ## The whole logic
