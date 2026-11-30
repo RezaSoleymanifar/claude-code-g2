@@ -22,7 +22,7 @@ Reza's design, 2026-11-30. Mockups were built in chat.
 - Firmware font is fixed: 27px lines, so 10 lines at zero padding, about 95 characters wide.
 
 ## Rendering: text and images mixed (decided 2026-11-30)
-- Live stream (text and tool calls): native text, 10 lines, instant updates.
-- Dug-into pages (diffs, files, long output): our own 12px font rendered as image tiles (four 288x144 tiles fill the screen), 24 lines by about 96 characters. Each page costs roughly a second to draw, fine for paging, not for streaming.
+- Live stream (text and tool calls): native text, 10 lines, instant updates; depth 1 only, each tool call as a one-line summary.
+- Everything deeper is image pages, with no depth limit. Dug-into pages (diffs, files, long output): our own 12px font rendered as image tiles (four 288x144 tiles fill the screen), 24 lines by about 96 characters. Each page costs roughly a second to draw, fine for paging, not for streaming.
 - Very long output can still hand off to the phone.
 - Reuse from this fork: scrollBar(), the split layout, the sliding session window (PR #1), the one-line collapse of finished tool calls.
