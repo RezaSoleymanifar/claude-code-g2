@@ -16,6 +16,12 @@ Reza's design, 2026-11-30. Mockups were built in chat.
 - Indicator: the title line always shows which folder you are in.
 - Archived: searchable, same layout. The left vertical scroll bar stays everywhere: one universal structure.
 
+## Voice input from the Pebble ring (decided 2026-12-01)
+- Recording on the ring transcribes live into the prompt, word by word, like Claude Code on the phone.
+- Nothing is sent until he presses a send key. He can keep talking; each new chunk appends to the same prompt.
+- He can move around the HUD while talking (scroll, dig, switch conversations); the dictation keeps landing in the prompt.
+- The prompt sits at the bottom and grows as text arrives, then simply keeps going down like the phone: no fixed-size box.
+
 ## Universal message taxonomy (decided 2026-11-30)
 Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai, this fork) reduces to one shape, so the HUD is built on it and any client plugs in through an adapter:
 - Conversation = ordered turns. Turn = user message, then a run of two block kinds alternating:
