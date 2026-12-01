@@ -16,11 +16,13 @@ Reza's design, 2026-11-30. Mockups were built in chat.
 - Indicator: the title line always shows which folder you are in.
 - Archived: searchable, same layout. The left vertical scroll bar stays everywhere: one universal structure.
 
-## Voice input from the Pebble ring (decided 2026-12-01)
-- Recording on the ring transcribes live into the prompt, word by word, like Claude Code on the phone.
-- Nothing is sent until he presses a send key. He can keep talking; each new chunk appends to the same prompt.
-- He can move around the HUD while talking (scroll, dig, switch conversations); the dictation keeps landing in the prompt.
-- The prompt sits at the bottom and grows as text arrives, then simply keeps going down like the phone: no fixed-size box.
+## Voice input (decided 2026-12-01, revised same day)
+One prompt area at the bottom; every voice source appends to it; nothing is sent until he presses a send key. It grows as text arrives and keeps going down like the phone: no fixed-size box.
+- Glasses mic (main input): a temple gesture starts and stops listening (no wake phrase: always-listening drains the batteries). He asked for a temple tap, but tap is dig, so the exact gesture is still to pick (long press proposed).
+- While listening, text appears live, word by word, from speech-to-text on the Nothing Phone. Words that arrive faster than the display refreshes are buffered; each refresh shows everything so far.
+- He can keep navigating while talking (scroll, dig, switch conversations with the R1 ring); the dictation keeps accumulating in the prompt.
+- Claude's replies render block by block, not word by word (saves glasses battery).
+- Pebble Index ring (fallback, for discreet or loud places): not live. The ring records while held and sends the clip after release. The Pebble app runs in "Webhook only" mode and posts audio plus its on-phone transcript to the box; each clip appends to the same prompt as one block and never auto-sends.
 
 ## Universal message taxonomy (decided 2026-11-30)
 Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai, this fork) reduces to one shape, so the HUD is built on it and any client plugs in through an adapter:
