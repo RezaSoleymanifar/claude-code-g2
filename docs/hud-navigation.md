@@ -6,12 +6,15 @@ Reza's design, 2026-11-30. Mockups were built in chat.
 - Top: title of the current conversation (its first line), centered. Nothing else: no dot bar (removed 2026-11-30).
 - One full-width screen, no split (decided 2026-11-30: both eyes see the same single image, and halving the width costs too much). The current level fills the screen, with a thin vertical scroll bar on its left edge (top = oldest, bottom = newest, like the phone app).
 
-## Conversations and archive (decided 2026-11-30)
-- R1 ring swipe moves to the next/previous conversation; switching changes the title and everything on screen. The temple swipe stays for scrolling.
+## Conversations and archive (decided 2026-11-30, refined 2026-12-01)
+- Two folders only: Active and Archived. Same model as his Claude iPhone app.
+- R1 ring swipe moves to the next/previous conversation in the current folder; switching changes the title and everything on screen. The temple swipe stays for scrolling.
 - Each conversation updates live and opens on its last message. If you had scrolled back up, it resumes from that remembered position instead.
-- One archive toggle: in the normal view it archives the current conversation (it leaves the rotation); in the archive view it unarchives it (it returns to the rotation).
-- Archive view: archived conversations, searchable, same layout.
-- The left vertical scroll bar stays, everywhere: one universal structure.
+- Archive toggle: one gesture, exact mirror. In Active it archives the current conversation; in Archived it unarchives it (back to Active).
+- After the toggle the conversation leaves the folder you are in and you land on the next most recent conversation in that same folder. There is no catalog screen: the catalog is invisible.
+- Folder switch: a second gesture flips between Active and Archived.
+- Indicator: the title line always shows which folder you are in.
+- Archived: searchable, same layout. The left vertical scroll bar stays everywhere: one universal structure.
 
 ## Universal message taxonomy (decided 2026-11-30)
 Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai, this fork) reduces to one shape, so the HUD is built on it and any client plugs in through an adapter:
@@ -43,6 +46,12 @@ Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai
 - Everything deeper is image pages, with no depth limit. Dug-into pages (diffs, files, long output): our own 12px font rendered as image tiles (four 288x144 tiles fill the screen), 24 lines by about 96 characters. Each page costs roughly a second to draw, fine for paging, not for streaming.
 - Very long output can still hand off to the phone.
 - Reuse from this fork: scrollBar(), the one-line collapse of finished tool calls.
+
+## Images as text: spike result (simulator, 2026-12-01)
+- Text drawn into four 288x144 image tiles (16-level grey PNG) renders correctly; four tiles draw in about 60 to 190 ms in the simulator.
+- Lines per screen, monospace, 1px line gap: 8px 32x115, 9px 28x115, 10px 26x96, 11px 24x82, 12px 22x82 (native firmware text: 10 lines).
+- So font size, line gap and margins are ours to set. Still to check: readability and draw time on the real glasses.
+- Demo: /home/claude/scratch/g2/frontend/imgdemo.html; swipe changes the font size.
 
 ## Thinking (checked 2026-11-30)
 - Claude 5 models return thinking blocks empty by default ("omitted"). Asking for display "summarized" returns a readable summary; Claude Code's setting is showThinkingSummaries. So we show the real summary, no clipping. Verify it arrives in the CLI's stream-json on the box.

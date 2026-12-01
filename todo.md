@@ -3,7 +3,7 @@
 - [ ] Rewrite the glasses HUD for dots, scroll, dig and back (spec in docs/hud-navigation.md); reuse the fork's scroll bar, split layout and sliding session window; replace its sidebar.
 - [ ] Move the backend from the Mac to the box; keep its claude CLI driver, sessions, resume, live streaming and auth; phone reaches it over Tailscale.
 - [ ] Replace OpenAI Whisper with speech-to-text on the Nothing Phone, fed by the glasses mic or the Pebble Index ring.
-- [ ] Spike: render a 12px-font page as four 288x144 image tiles on the real glasses; check readability and time per page (dig-in pages use it).
+- [ ] Check image-tile text on the real glasses: smallest readable font size and time per page (simulator spike works, see docs/hud-navigation.md).
 - [ ] Measure the native line count at zero padding and set the page size to it.
 - [ ] Glasses harness: rebuild the backend on the Claude Agent SDK (knobs: ~/vault/notes/claude-agent-sdk-knobs.md).
   - Keep: the whole frontend (glass screens, splitView, audio, store, api), backend index.ts (HTTP + SSE push to the phone), events.ts (adapt to SDK messages), auth.ts, config.ts.
