@@ -18,11 +18,14 @@ Reza's design, 2026-11-30. Mockups were built in chat.
 
 ## Voice input (decided 2026-12-01, revised same day)
 One prompt area at the bottom; every voice source appends to it; nothing is sent until he presses a send key. It grows as text arrives and keeps going down like the phone: no fixed-size box.
-- Glasses mic (main input): a temple gesture starts and stops listening (no wake phrase: always-listening drains the batteries). He asked for a temple tap, but tap is dig, so the exact gesture is still to pick (long press proposed).
+- Glasses mic (main input): temple long press starts and stops listening (decided 2026-12-01; plain tap stays dig; no wake phrase: always-listening drains the batteries).
 - While listening, text appears live, word by word, from speech-to-text on the Nothing Phone. Words that arrive faster than the display refreshes are buffered; each refresh shows everything so far.
 - He can keep navigating while talking (scroll, dig, switch conversations with the R1 ring); the dictation keeps accumulating in the prompt.
 - Claude's replies render block by block, not word by word (saves glasses battery).
-- Pebble Index ring (fallback, for discreet or loud places): not live. The ring records while held and sends the clip after release. The Pebble app runs in "Webhook only" mode and posts audio plus its on-phone transcript to the box; each clip appends to the same prompt as one block and never auto-sends.
+- Ring (fallback, for discreet or loud places, and for pointing at code: navigate to a piece of code, then speak about it). Ring speech shows on the glasses as excerpts, one block per clip, appended to the prompt; it never auto-sends.
+- Ring choice (open, not yet bought; he has only the Pebble sizer):
+  - Pebble Index 01 ($75 to $99): not live; sends each clip after release. The Pebble app runs in "Webhook only" mode and posts audio plus its on-phone transcript to the box. No firmware SDK. Battery is not rechargeable (years).
+  - OpenZilo Q ($169, openzilo.com/buy): open hardware, firmware and SDK; two mics; six-axis motion sensor; live 16 kHz audio streaming, so ring speech could also be live. Rechargeable: about 5 h live recording, about 9 days standby. Its SDK is Python over Bluetooth on a computer, so the phone side means implementing its documented Bluetooth protocol on Android. Sizing: sizing.openzilo.com.
 
 ## Universal message taxonomy (decided 2026-11-30)
 Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai, this fork) reduces to one shape, so the HUD is built on it and any client plugs in through an adapter:
