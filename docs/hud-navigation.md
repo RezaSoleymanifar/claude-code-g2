@@ -23,9 +23,8 @@ One prompt area at the bottom; every voice source appends to it; nothing is sent
 - He can keep navigating while talking (scroll, dig, switch conversations with the R1 ring); the dictation keeps accumulating in the prompt.
 - Claude's replies render block by block, not word by word (saves glasses battery).
 - Ring (fallback, for discreet or loud places, and for pointing at code: navigate to a piece of code, then speak about it). Ring speech shows on the glasses as excerpts, one block per clip, appended to the prompt; it never auto-sends.
-- Ring choice (open, not yet bought; he has only the Pebble sizer):
-  - Pebble Index 01 ($75 to $99): not live; sends each clip after release. The Pebble app runs in "Webhook only" mode and posts audio plus its on-phone transcript to the box. No firmware SDK. Battery is not rechargeable (years).
-  - OpenZilo Q ($169, openzilo.com/buy): open hardware, firmware and SDK; two mics; six-axis motion sensor; live 16 kHz audio streaming, so ring speech could also be live. Rechargeable: about 5 h live recording, about 9 days standby. Its SDK is Python over Bluetooth on a computer, so the phone side means implementing its documented Bluetooth protocol on Android. Sizing: sizing.openzilo.com.
+- Rings (decided 2026-12-01): one ring per job, easier on the mind. Even R1 navigates (touch tap, scroll, long press; about 4 days per charge). Pebble Index 01 ($75, battery lasts years) is the voice ring: not live; the Pebble app runs in "Webhook only" mode and posts audio plus its on-phone transcript to the box after each clip.
+- Rejected: OpenZilo Q ($169) as a single ring for both jobs. It is open and streams live audio, but has no touch surface (navigation by wrist motion through the phone) and lasts about 17 hours with motion sensing on.
 
 ## Universal message taxonomy (decided 2026-11-30)
 Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai, this fork) reduces to one shape, so the HUD is built on it and any client plugs in through an adapter:
