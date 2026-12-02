@@ -72,6 +72,32 @@ One prompt area at the bottom; every voice source appends to it; nothing is sent
 - Requested when the app starts Claude Code (claude -p with stream-json, or the Agent SDK): thinking summaries, partial messages (word by word), tool descriptions, subagent parent tagging, to-do events, result stats. Verify exact flag names when building.
 - Claude Code emits one JSON event per line as things happen, so the status line updates many times per response; reopening a chat replays its saved session file.
 
+## Not built yet: rules, gaps and open decisions (from the 2026-12-01/02 design session)
+Nothing from Claude Code's output may be dropped. Two rules make that true:
+- Any event the HUD does not recognize still shows as a generic step (connector icon) with its raw text.
+- A test replays real saved sessions (stream-json) and checks every event lands on screen somewhere.
+
+Events still to design:
+- Permission prompts and questions to him: a "waiting on you" step (raised-hand icon); how he answers from the ring is open.
+- Error notices (rate limits, interrupted or cancelled runs) and hook output.
+- Compaction: Claude Code compacts the conversation automatically (and on /compact); the stream sends a compact_boundary system message (trigger auto or manual, tokens before). Show it as a step and update the context % in the title.
+- Background jobs and their updates.
+- Images inside tool results (show as an image tile).
+- Subagents: level 3 shows the agent's input and final output; its inner steps' outputs are not shown yet.
+- Replies containing tables or code blocks (the demo shows plain text).
+- Very long output: hand off to the phone.
+
+Open decisions:
+- Voice: this session called the Pebble ring his go-to for Claude Code; the Voice input section says glasses mic first, ring as fallback. Settle which wins.
+- Which ring press sends the prompt; which gestures archive, pin and step through folders.
+- Battery: measure on the real glasses over a full day of Claude Code use, including the icon replay (plays, rests 1 s) and full-page redraws.
+
+Device criteria (from the MIRA comparison, 2026-12-02): all-day battery at minimum, Android support (his phone is a Nothing Phone), and full pixel control (custom fonts, images anywhere). MIRA failed all three: iPhone only, about 4 hours in a real review, four built-in fonts and 32 KiB of image memory. G2: about 2 days claimed, about 3 days of light use in a review, case holds 7 recharges; our heavier redraw load is unmeasured.
+
+Known limits: claude.ai's own fonts are licensed and can't be used; emoji lose their color on the glasses, hence our own icons; smooth full-screen animation like Even's firmware UI is not available to apps.
+
+Demo note: the "G2 HUD Simulator" artifact uses partly reconstructed data (one chat is a hand-written recap; some edits that ran as scripts are shown as diffs). The real app shows Claude Code's actual events.
+
 ## Universal message taxonomy (decided 2026-11-30)
 Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai, this fork) reduces to one shape, so the HUD is built on it and any client plugs in through an adapter:
 - Conversation = ordered turns. Turn = user message, then a run of two block kinds alternating:
