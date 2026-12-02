@@ -52,8 +52,11 @@ One prompt area at the bottom; every voice source appends to it; nothing is sent
 ## Status line and steps (decided 2026-12-01)
 - Status line: no box. Shows only the newest stream event, one at a time: thinking summary, a tool's short plain label (Claude's tool description), a subagent and its step count, plan progress, the reply being written, then result stats once (steps, time, tokens). Then it collapses into a one-line summary of the step group and the reply lands below. Nothing lingers.
 - It changes only when a new event arrives: no flicker or spinner animation in between; the icon pops once per change.
-- Level 2 (dig into a status line): every step in one chain, each tool call in its own box: label and tool name, then its input (code or diff), then its output, unmistakably different from input: brighter shaded band, a solid rule above it, a bright bar down its left side, and italic prose font instead of the code font (a dashed rule or faint shading alone was not enough). Input and output each clipped to their first 5 lines, then "… +N lines".
-- Selection in level 2 lights the whole box (brighter fill, bright border); text inside is never inverted, so diffs stay legible.
+- Level 2 (dig into a status line): every step in one chain. Scrolling stops only on tool calls, as in level 1; thinking is plain text, no styling, never a stop.
+- Each tool call is a box with a dim green fill; the one under the cursor is highlighted (brighter fill, bright border); text inside is never inverted.
+- Inside a box: for a code edit, the exact file name first; then the title (label · tool); then "Input" and "Output" as plain obvious text labels, each followed by its content slightly indented. No rules, bands or bars.
+- Input is exactly what Claude Code ran (the command) or the code change (diff); output is exactly what came back. Each clipped to its first 5 lines, then "… +N lines".
+- Boxes never overlap; a clear gap separates them.
 - Level 3 (tap a step): only that step's input and output, unclipped. Scrolling stays inside it and never moves to another step; back returns to level 2 on the same step. No deeper level.
 - Thinking steps: always shown (∴, no box), from the requested thinking summaries.
 - Subagents: their own steps listed inside their box.
