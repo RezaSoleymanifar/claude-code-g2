@@ -32,10 +32,15 @@ One prompt area at the bottom; every voice source appends to it; nothing is sent
 - No empty lines between messages; a thin gap separates blocks. Even padding inside boxes; one left edge for boxed and plain text.
 - Fonts: Atkinson Hyperlegible Next for prose, Atkinson Hyperlegible Mono for code, smooth (16 greys).
 - Voice prompt: a box at the bottom; a mic icon shows while he talks.
+- A box cut by the page edge stays open on that side, so it reads as continuing.
+- Left edge: recency dots (one per chat in the folder, current one larger), centered and growing both ways up to the screen edges; a thin scroll bar right of them.
+
+## Folders (decided 2026-12-01)
+- Three: Active, Pinned, Archived; title mark ● ★ ○. Pin and archive are mirror toggles; the chat leaves the folder and you land on the next most recent one there.
 
 ## Title line (decided 2026-12-01)
-- Conversation title plus its recency rank in its folder (1/n = newest).
-- Also shows notifications he opts into (a text message and the like). The Even Hub SDK gives apps no notification feed, so the Nothing Phone's notification listener feeds it.
+- Conversation title, then its context-window use (e.g. 62%), and its recency rank in its folder (1/n = newest).
+- Also shows notifications he opts into (a text message and the like). The Even Hub SDK gives apps no notification feed, so we hand-roll our own notification center: the Nothing Phone's notification listener feeds it, filtered to what he opts into.
 
 ## Status line (decided 2026-12-01)
 - No box. Shows only the newest stream event, one at a time: thinking summary, a tool's short label, a subagent and its step count, plan progress, the reply being written, then result stats once. Then it collapses into its one-line summary.
