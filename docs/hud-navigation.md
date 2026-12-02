@@ -6,7 +6,7 @@ Reza's design, 2026-11-30. Mockups were built in chat.
 - One full-width screen, no split: both eyes see the same image.
 - Everything is drawn by us as image tiles (four 288x144 tiles), not firmware text, so font, size, spacing and margins are ours.
 - Top: the title line. Left edge: recency dots, then a thin scroll bar. The rest: the current level.
-- Ultra tight: smallest margins and gaps that still keep separation (title strip about 17px, boxes nearly edge to edge, about 5px between blocks, about 2px inside box edges). Nothing overlaps.
+- Ultra tight: smallest margins and gaps that still keep separation (title strip about 16px; boxes reach 1px from the right edge; 5px between blocks, 3px side and 1px top/bottom padding inside boxes, 2px between a step's intent line and its box). Nothing overlaps.
 - One universal text size everywhere (about 15 lines a screen): conversation, steps, tool input and output alike. He changes it by talking to Claude ("bigger", "smaller"), never through a control.
 - Pages: a conversation is paged from its newest line backwards, so the last page is always full.
 - Live prototype of all of this: the "G2 HUD Simulator" artifact in claude.ai (built 2026-12-01).
