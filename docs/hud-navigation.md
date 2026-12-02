@@ -52,7 +52,9 @@ One prompt area at the bottom; every voice source appends to it; nothing is sent
 - Notifications he opts into (a text and the like) show here. The Even Hub SDK gives apps no notification feed, so we hand-roll a notification center: the Nothing Phone's notification listener feeds it, filtered to what he chooses.
 
 ## Status line and steps (decided 2026-12-01)
-- Status line: no box. Shows only the newest stream event, one at a time: thinking summary, a tool's short plain label (Claude's tool description), a subagent and its step count, plan progress, the reply being written, then result stats once (steps, time, tokens). Then it collapses into a one-line summary of the step group and the reply lands below. Nothing lingers.
+- Status line: no box. Shows only the newest stream event, one at a time: thinking summary, a tool's short plain label (Claude's tool description), a subagent and its step count, plan progress, the reply being written, then result stats once (steps, time, tokens). Then it collapses into a one-line summary and the reply lands below. Nothing lingers.
+- Finished status line: the newest step's icon, the step count, the last few tools used (oldest to newest), and "failed" only when the newest step failed.
+- Scrolling stays page by page (a third-of-a-page step was tried and rejected, 2026-12-02).
 - It changes only when a new event arrives: no flicker or spinner animation in between; the icon pops once per change.
 - Level 2 (dig into a status line): every step in one chain. Scrolling stops only on tool calls, as in level 1; thinking is plain text, no styling, never a stop.
 - Each tool call is a box with a dim green fill; the one under the cursor is highlighted (brighter fill, bright border); text inside is never inverted.
