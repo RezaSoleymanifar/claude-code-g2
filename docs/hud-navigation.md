@@ -70,6 +70,7 @@ One prompt area at the bottom; every voice source appends to it; nothing is sent
 
 ## Stream options: always on (decided 2026-12-01)
 - Requested when the app starts Claude Code (claude -p with stream-json, or the Agent SDK): thinking summaries, partial messages (word by word), tool descriptions, subagent parent tagging, to-do events, result stats. Verify exact flag names when building.
+- Auto-compaction at 50% context (decided 2026-12-02): when a conversation's context use reaches 50%, the app compacts it automatically, earlier than Claude Code's own trigger, to keep replies sharp. The compaction shows as a step and the title's % drops.
 - Claude Code emits one JSON event per line as things happen, so the status line updates many times per response; reopening a chat replays its saved session file.
 
 ## Not built yet: rules, gaps and open decisions (from the 2026-12-01/02 design session)
