@@ -55,7 +55,7 @@ One prompt area at the bottom; every voice source appends to it; nothing is sent
 - Status line: no box. Shows only the newest stream event, one at a time: thinking summary, a tool's short plain label (Claude's tool description), a subagent and its step count, plan progress, the reply being written, then result stats once (steps, time, tokens). Then it collapses into a one-line summary and the reply lands below. Nothing lingers.
 - Finished status line: the newest step's icon, the step count, the last few tools used (oldest to newest), and "failed" only when the newest step failed.
 - Scrolling stays page by page (a third-of-a-page step was tried and rejected, 2026-12-02).
-- It changes only when a new event arrives: no flicker or spinner animation in between; the icon pops once per change.
+- Its text changes only when a new event arrives. While Claude is working, the working step's icon animates back to back without stopping, at every level (the live status line, the running step's box in level 2, and that step in level 3), to show it is active; it stops when the work finishes. Cost: one tile resent per frame, so keep the loop's frame rate modest.
 - Level 2 (dig into a status line): every step in one chain. Scrolling stops only on tool calls, as in level 1; thinking is plain text, no styling, never a stop.
 - Each tool call is a box with a dim green fill; the one under the cursor is highlighted (brighter fill, bright border); text inside is never inverted.
 - Each step's intent (Claude's short label) is plain text right above its box, outside it, no styling; the box follows immediately.
