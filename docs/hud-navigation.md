@@ -59,7 +59,7 @@ One prompt area at the bottom; every voice source appends to it; nothing is sent
 - Level 2 (dig into a status line): every step in one chain. Scrolling stops only on tool calls, as in level 1; thinking is plain text, no styling, never a stop.
 - Each tool call is a box with a dim green fill; the one under the cursor is highlighted (brighter fill, bright border); text inside is never inverted.
 - Each step's intent (Claude's short label) is plain text right above its box, outside it, no styling; the box follows immediately.
-- Inside a box: the exact file name first (code edits only); then the input after the step's icon (exactly what Claude Code ran, or the diff), wrapped lines starting at the left edge; then the output, exactly what came back, every line indented slightly to the right and set in italic (an obviously different face from the input). No word labels, rules, bands or bars.
+- Inside a box: the exact file name first (code edits only); then the input after the step's icon (exactly what Claude Code ran, or the diff), wrapped lines starting at the left edge; then the output, exactly what came back, its first line marked with a → arrow, every line indented slightly to the right and set in italic (an obviously different face from the input). No word labels, rules, bands or bars.
 - Code, diffs and output are bright and as heavy as chat text; output uses the chat font. Each clipped to its first 5 lines, then "… +N lines".
 - Boxes never overlap; a clear gap separates them.
 - Level 3 (tap a step): only that step's input and output, unclipped. Scrolling stays inside it and never moves to another step; back returns to level 2 on the same step. No deeper level.
