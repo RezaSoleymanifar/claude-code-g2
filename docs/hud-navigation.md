@@ -36,10 +36,10 @@ One prompt area at the bottom; every voice source appends to it; nothing is sent
 - No empty lines between messages; only blank lines that are inside a message's own text.
 - Even padding inside boxes (top equals bottom); one left edge for boxed and plain text.
 - A box cut by the page edge stays open on that side, so it reads as continuing.
-- Step lines and tool lines in the conversation: no box; a monospace tool font (IBM Plex Mono for now), dimmer grey than chat, so they never look like the conversation.
+- Step lines and tool lines in the conversation: no box; dimmer grey than chat, so they never look like the conversation.
 - Selected item: a single line inverts (solid green, black text); a boxed step lights its whole box instead. The icon bounces once, then rests.
 - Icons: ❯_ tool call, ∴ thinking, ◈ subagent, ✗ failed step, ☑ plan update; ✻ only on the live status line. Claude Code's own ⏺ and ⎿ markers: not used.
-- Fonts: Atkinson Hyperlegible Next for prose, smooth (16 greys, not crisp on/off pixels); tool font for steps and code.
+- Fonts: Atkinson Hyperlegible Next for prose; Atkinson Hyperlegible Mono for steps and code, at the same size and as heavy as the chat text (thin code fonts are illegible). Smooth (16 greys, not crisp on/off pixels).
 - Voice prompt: a box at the bottom; a pulsing mic icon while he talks; words appear as speech-to-text returns them.
 - Recency dots: one per chat in the current folder, current one larger, centered vertically and growing both ways up to the screen edges.
 - Animations: allowed, flamboyant where it helps (popping icons), but one-shot and small: every changed frame is a Bluetooth tile send. No continuous full-screen animation; smooth full-screen motion like Even's own firmware UI is not available to apps.
@@ -54,7 +54,7 @@ One prompt area at the bottom; every voice source appends to it; nothing is sent
 - It changes only when a new event arrives: no flicker or spinner animation in between; the icon pops once per change.
 - Level 2 (dig into a status line): every step in one chain. Scrolling stops only on tool calls, as in level 1; thinking is plain text, no styling, never a stop.
 - Each tool call is a box with a dim green fill; the one under the cursor is highlighted (brighter fill, bright border); text inside is never inverted.
-- Inside a box: for a code edit, the exact file name first; then the title (label · tool); then "Input" and "Output" as plain obvious text labels, each followed by its content slightly indented. No rules, bands or bars.
+- Inside a box: for a code edit, the exact file name first; then the title (label · tool); then input marked by a ▸ icon and output by a ◂ icon on their first line, continuation lines slightly indented. No word labels, rules, bands or bars.
 - Input is exactly what Claude Code ran (the command) or the code change (diff); output is exactly what came back. Each clipped to its first 5 lines, then "… +N lines".
 - Boxes never overlap; a clear gap separates them.
 - Level 3 (tap a step): only that step's input and output, unclipped. Scrolling stays inside it and never moves to another step; back returns to level 2 on the same step. No deeper level.
