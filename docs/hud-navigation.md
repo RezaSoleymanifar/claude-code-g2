@@ -2,19 +2,23 @@
 
 Reza's design, 2026-11-30. Mockups were built in chat.
 
-## Layout (one shared 576x288 display, zero padding)
-- Top: title of the current conversation (its first line), centered. Nothing else: no dot bar (removed 2026-11-30).
-- One full-width screen, no split (decided 2026-11-30: both eyes see the same single image, and halving the width costs too much). The current level fills the screen, with a thin vertical scroll bar on its left edge (top = oldest, bottom = newest, like the phone app).
+## Layout (one shared 576x288 display; updated 2026-12-01)
+- One full-width screen, no split: both eyes see the same image.
+- Everything is drawn by us as image tiles (four 288x144 tiles), not firmware text, so font, size, spacing and margins are ours.
+- Top: the title line. Left edge: recency dots, then a thin scroll bar. The rest: the current level.
+- Ultra tight: smallest margins and gaps that still keep separation (title strip about 17px, boxes nearly edge to edge, about 5px between blocks, about 2px inside box edges). Nothing overlaps.
+- One universal text size everywhere (about 15 lines a screen): conversation, steps, tool input and output alike. He changes it by talking to Claude ("bigger", "smaller"), never through a control.
+- Pages: a conversation is paged from its newest line backwards, so the last page is always full.
+- Live prototype of all of this: the "G2 HUD Simulator" artifact in claude.ai (built 2026-12-01).
 
-## Conversations and archive (decided 2026-11-30, refined 2026-12-01)
-- Two folders only: Active and Archived. Same model as his Claude iPhone app.
+## Conversations and folders (decided 2026-11-30, revised 2026-12-01)
+- Three folders: Active, Pinned, Archived. Title mark: ● Active, ★ Pinned, ○ Archived. Same model as his Claude phone app.
 - R1 ring swipe moves to the next/previous conversation in the current folder; switching changes the title and everything on screen. The temple swipe stays for scrolling.
-- Each conversation updates live and opens on its last message. If you had scrolled back up, it resumes from that remembered position instead.
-- Archive toggle: one gesture, exact mirror. In Active it archives the current conversation; in Archived it unarchives it (back to Active).
-- After the toggle the conversation leaves the folder you are in and you land on the next most recent conversation in that same folder. There is no catalog screen: the catalog is invisible.
-- Folder switch: a second gesture flips between Active and Archived.
-- Indicator: the title line always shows which folder you are in.
-- Archived: searchable, same layout. The left vertical scroll bar stays everywhere: one universal structure.
+- Each conversation updates live and opens on its last message; if he had scrolled up or dug in, it resumes exactly there. Nothing ever snaps him back to a parent level.
+- Archive and pin are mirror toggles: archive (Active or Pinned to Archived, Archived back to Active); pin (to Pinned, Pinned back to Active). The chat leaves the folder he is in and he lands on the next most recent one there. No catalog screen: the catalog is invisible.
+- A third gesture steps through the folders.
+- Archived is searchable, same layout.
+- Titles: Claude Code's own session title; a hook re-titles every 10 messages, and only when the topic moved.
 
 ## Voice input (decided 2026-12-01, revised same day)
 One prompt area at the bottom; every voice source appends to it; nothing is sent until he presses a send key. It grows as text arrives and keeps going down like the phone: no fixed-size box.
@@ -26,29 +30,37 @@ One prompt area at the bottom; every voice source appends to it; nothing is sent
 - Rings (decided 2026-12-01): one ring per job, easier on the mind. Even R1 navigates (touch tap, scroll, long press; about 4 days per charge). Pebble Index 01 ($75, battery lasts years) is the voice ring: not live; the Pebble app runs in "Webhook only" mode and posts audio plus its on-phone transcript to the box after each clip.
 - Rejected: OpenZilo Q ($169) as a single ring for both jobs. It is open and streams live audio, but has no touch surface (navigation by wrist motion through the phone) and lasts about 17 hours with motion sensing on.
 
-## Look and feel (decided 2026-12-01, from the phone demo)
-- One universal size everywhere, about 15 lines; conversation and steps alike. He changes it by asking Claude, never through UI.
-- His messages: full-width box. Claude's replies: plain text. Every step line and tool call: its own box; the selected one is inverted (solid green, black text) and its icon bounces once.
-- No empty lines between messages; a thin gap separates blocks. Even padding inside boxes; one left edge for boxed and plain text.
-- Fonts: Atkinson Hyperlegible Next for prose, Atkinson Hyperlegible Mono for code, smooth (16 greys).
-- Voice prompt: a box at the bottom; a mic icon shows while he talks.
+## Look and feel (decided 2026-12-01)
+- His messages: a full-width box, left-aligned text (not right-aligned like the phone; uses the width).
+- Claude's replies: plain paragraphs, no box.
+- No empty lines between messages; only blank lines that are inside a message's own text.
+- Even padding inside boxes (top equals bottom); one left edge for boxed and plain text.
 - A box cut by the page edge stays open on that side, so it reads as continuing.
-- Left edge: recency dots (one per chat in the folder, current one larger), centered and growing both ways up to the screen edges; a thin scroll bar right of them.
-
-## Folders (decided 2026-12-01)
-- Three: Active, Pinned, Archived; title mark ● ★ ○. Pin and archive are mirror toggles; the chat leaves the folder and you land on the next most recent one there.
+- Step lines and tool lines in the conversation: no box; a monospace tool font (IBM Plex Mono for now), dimmer grey than chat, so they never look like the conversation.
+- Selected item: inverted (solid green, black text); its icon bounces once, then rests.
+- Icons: ❯_ tool call, ∴ thinking, ◈ subagent, ✗ failed step, ☑ plan update; ✻ only on the live status line. Claude Code's own ⏺ and ⎿ markers: not used.
+- Fonts: Atkinson Hyperlegible Next for prose, smooth (16 greys, not crisp on/off pixels); tool font for steps and code.
+- Voice prompt: a box at the bottom; a pulsing mic icon while he talks; words appear as speech-to-text returns them.
+- Recency dots: one per chat in the current folder, current one larger, centered vertically and growing both ways up to the screen edges.
+- Animations: allowed, flamboyant where it helps (popping icons), but one-shot and small: every changed frame is a Bluetooth tile send. No continuous full-screen animation; smooth full-screen motion like Even's own firmware UI is not available to apps.
 
 ## Title line (decided 2026-12-01)
-- Conversation title, then its context-window use (e.g. 62%), and its recency rank in its folder (1/n = newest).
-- Also shows notifications he opts into (a text message and the like). The Even Hub SDK gives apps no notification feed, so we hand-roll our own notification center: the Nothing Phone's notification listener feeds it, filtered to what he opts into.
+- Folder mark, conversation title, context-window use (e.g. 62%), and recency rank in the folder (1/n = newest).
+- Dug in: breadcrumb (older levels collapse to …), rank and page.
+- Notifications he opts into (a text and the like) show here. The Even Hub SDK gives apps no notification feed, so we hand-roll a notification center: the Nothing Phone's notification listener feeds it, filtered to what he chooses.
 
-## Status line (decided 2026-12-01)
-- No box. Shows only the newest stream event, one at a time: thinking summary, a tool's short label, a subagent and its step count, plan progress, the reply being written, then result stats once. Then it collapses into its one-line summary.
-- It changes only when a new event arrives; no animation in between.
-- Dig shows every step in one chain, each with its input and a short output preview; a subagent digs into its own chain.
+## Status line and steps (decided 2026-12-01)
+- Status line: no box. Shows only the newest stream event, one at a time: thinking summary, a tool's short plain label (Claude's tool description), a subagent and its step count, plan progress, the reply being written, then result stats once (steps, time, tokens). Then it collapses into a one-line summary of the step group and the reply lands below. Nothing lingers.
+- It changes only when a new event arrives: no flicker or spinner animation in between; the icon pops once per change.
+- Dig into a status line (one level only): every step in one chain, each tool call in its own box: label and tool name, then its full input, then its output on a shaded band (shading, not a dashed rule, separates input from output), first 5 output lines, then "… +N lines · tap to expand"; tap expands that output in place, tap again collapses. No deeper level.
+- Thinking steps: always shown (∴, no box), from the requested thinking summaries.
+- Subagents: their own steps listed inside their box.
+- Diffs (Edit steps): drawn by us from the old and new text in the stream: removed lines dim and struck, added lines bright and bold, unchanged lines mid. Later: a pair-programming mode that shows diffs inline in the conversation.
+- Code: syntax highlighting as brightness (keywords brightest, strings and numbers bright, punctuation dim, comments dimmest).
 
 ## Stream options: always on (decided 2026-12-01)
-- Thinking summaries, partial messages (word by word), tool descriptions, subagent parent tagging, to-do events, result stats. Verify exact flag names when building.
+- Requested when the app starts Claude Code (claude -p with stream-json, or the Agent SDK): thinking summaries, partial messages (word by word), tool descriptions, subagent parent tagging, to-do events, result stats. Verify exact flag names when building.
+- Claude Code emits one JSON event per line as things happen, so the status line updates many times per response; reopening a chat replays its saved session file.
 
 ## Universal message taxonomy (decided 2026-11-30)
 Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai, this fork) reduces to one shape, so the HUD is built on it and any client plugs in through an adapter:
@@ -63,11 +75,10 @@ Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai
 - Head motion: counts only when armed by a ring tap (about a 2 second window, length tunable); tilts outside the window are ignored, so walking and turning cause no false triggers.
 - Our app timestamps every event, so custom gestures (sequences, timed combos, per-source meanings) are ours to define in one gesture table. Each timing window delays the plain gesture it shares a prefix with, so keep the table small.
 
-## The whole logic
-- Swipe down/up: move through the current level. The cursor stops on each tool call (anything diggable) in the current 10-line page; when none are left, it jumps a whole page (10 lines).
-- Dig (tap): enter the focused item. It replaces the screen with that level in 10-line pages; the same swipe rule applies at every depth. Depth is unlimited because only one level renders.
+## The whole logic (updated 2026-12-01)
+- Swipe down/up: move through the current level. The cursor stops on each diggable item on the current page; when none are left, it jumps a whole page.
+- Dig (tap): on a status line, opens its steps; on a step, expands or collapses its output in place.
 - Back (double tap): pop one level. At the root it does nothing.
-- Breadcrumb in the title line when dug in: `› … › parent › current  page/total`; older levels collapse to `…`.
 - Errors (failed tool calls) are open by default.
 - Long lines wrap; never truncate with an ellipsis. No sideways scrolling.
 
@@ -75,11 +86,10 @@ Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai
 - The G2 temple only gives swipe up/down, tap, double tap. Conversation switching needs the R1 ring or a mode.
 - Firmware font is fixed: 27px lines, so 10 lines at zero padding, about 95 characters wide.
 
-## Rendering: text and images mixed (decided 2026-11-30)
-- Live stream (text and tool calls): native text, 10 lines, instant updates; depth 1 only, each tool call as a one-line summary.
-- Everything deeper is image pages, with no depth limit. Dug-into pages (diffs, files, long output): our own 12px font rendered as image tiles (four 288x144 tiles fill the screen), 24 lines by about 96 characters. Each page costs roughly a second to draw, fine for paging, not for streaming.
+## Rendering (decided 2026-11-30, revised 2026-12-01)
+- Everything is image tiles, including the live conversation; native firmware text is no longer used (fixed font, 10 lines).
+- Only changed tiles are resent (even-toolkit hashes tiles and skips unchanged ones); a small animation costs one tile, a full redraw four.
 - Very long output can still hand off to the phone.
-- Reuse from this fork: scrollBar(), the one-line collapse of finished tool calls.
 
 ## Images as text: spike result (simulator, 2026-12-01)
 - Text drawn into four 288x144 image tiles (16-level grey PNG) renders correctly; four tiles draw in about 60 to 190 ms in the simulator.
