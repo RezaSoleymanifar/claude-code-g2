@@ -38,7 +38,9 @@ One prompt area at the bottom; every voice source appends to it; nothing is sent
 - A box cut by the page edge stays open on that side, so it reads as continuing.
 - Step lines and tool lines in the conversation: no box; dimmer grey than chat, so they never look like the conversation.
 - Selected item: a single line inverts (solid green, black text); a boxed step lights its whole box instead. The icon bounces once, then rests.
-- Icons, one per kind of step: ❯_ command, ▤ read file, ✎ edit, ⌕ search in files, ◎ web search, ⇣ fetch page, ◈ subagent, ☑ plan, ∴ thinking, ¶ writing the reply, ✓ done, ✗ failed. A status line (live or finished) shows the icon of its newest step, never a generic one. Claude Code's own ⏺ and ⎿ markers: not used.
+- Icons: our own small cartoon pixel icons, one per kind of step: command (terminal), read (eye), edit (pencil), create file (page with +), search files (magnifier), web search (globe), fetch (download arrow), thinking (brain), subagent (space invader), plan (checklist), writing the reply (pen), done (check), failed (cross), waiting on you (raised hand), connector tool (plug), browser action (pointer), image (picture). Reference sheet: the "G2 Step Icons" artifact (2026-12-02).
+- Each icon has a one-shot cartoon animation (eye blinks, invader marches, globe spins, arrow drops into the tray, hand waves). It plays when its status line updates or when its line is selected, and it is the same at levels 1, 2 and 3. A status line shows the icon of its newest step. Claude Code's ⏺ and ⎿ markers: not used.
+- Web search output looks like web results: each result's title, then its address. Fetch shows the page address as its input.
 - Fonts: Atkinson Hyperlegible Next for prose; Atkinson Hyperlegible Mono for steps and code, at the same size and as heavy as the chat text (thin code fonts are illegible). Smooth (16 greys, not crisp on/off pixels).
 - Voice prompt: a box at the bottom; a pulsing mic icon while he talks; words appear as speech-to-text returns them.
 - Recency dots: one per chat in the current folder, current one larger, centered vertically and growing both ways up to the screen edges.
@@ -55,7 +57,7 @@ One prompt area at the bottom; every voice source appends to it; nothing is sent
 - Level 2 (dig into a status line): every step in one chain. Scrolling stops only on tool calls, as in level 1; thinking is plain text, no styling, never a stop.
 - Each tool call is a box with a dim green fill; the one under the cursor is highlighted (brighter fill, bright border); text inside is never inverted.
 - Each step's intent (Claude's short label) is plain text right above its box, outside it, no styling; the box follows immediately.
-- Inside a box: the exact file name first (code edits only); then the input after the arrow ❯_ (exactly what Claude Code ran, or the diff), wrapped lines starting at the left edge; then the output, exactly what came back, every line indented slightly to the right and set in italic (an obviously different face from the input). No word labels, rules, bands or bars.
+- Inside a box: the exact file name first (code edits only); then the input after the step's icon (exactly what Claude Code ran, or the diff), wrapped lines starting at the left edge; then the output, exactly what came back, every line indented slightly to the right and set in italic (an obviously different face from the input). No word labels, rules, bands or bars.
 - Code, diffs and output are bright and as heavy as chat text; output uses the chat font. Each clipped to its first 5 lines, then "… +N lines".
 - Boxes never overlap; a clear gap separates them.
 - Level 3 (tap a step): only that step's input and output, unclipped. Scrolling stays inside it and never moves to another step; back returns to level 2 on the same step. No deeper level.
