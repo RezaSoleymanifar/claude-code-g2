@@ -37,7 +37,7 @@ One prompt area at the bottom; every voice source appends to it; nothing is sent
 - Even padding inside boxes (top equals bottom); one left edge for boxed and plain text.
 - A box cut by the page edge stays open on that side, so it reads as continuing.
 - Step lines and tool lines in the conversation: no box; a monospace tool font (IBM Plex Mono for now), dimmer grey than chat, so they never look like the conversation.
-- Selected item: inverted (solid green, black text); its icon bounces once, then rests.
+- Selected item: a single line inverts (solid green, black text); a boxed step lights its whole box instead. The icon bounces once, then rests.
 - Icons: ❯_ tool call, ∴ thinking, ◈ subagent, ✗ failed step, ☑ plan update; ✻ only on the live status line. Claude Code's own ⏺ and ⎿ markers: not used.
 - Fonts: Atkinson Hyperlegible Next for prose, smooth (16 greys, not crisp on/off pixels); tool font for steps and code.
 - Voice prompt: a box at the bottom; a pulsing mic icon while he talks; words appear as speech-to-text returns them.
@@ -52,7 +52,9 @@ One prompt area at the bottom; every voice source appends to it; nothing is sent
 ## Status line and steps (decided 2026-12-01)
 - Status line: no box. Shows only the newest stream event, one at a time: thinking summary, a tool's short plain label (Claude's tool description), a subagent and its step count, plan progress, the reply being written, then result stats once (steps, time, tokens). Then it collapses into a one-line summary of the step group and the reply lands below. Nothing lingers.
 - It changes only when a new event arrives: no flicker or spinner animation in between; the icon pops once per change.
-- Dig into a status line (one level only): every step in one chain, each tool call in its own box: label and tool name, then its input (code or diff), then its output on a shaded band (shading, not a dashed rule, separates input from output). Input and output each show their first 5 lines, then "… +N lines · tap to expand". Tap maximizes the step in place: whole input and output, starting at the top of the screen; tap again collapses. No deeper level.
+- Level 2 (dig into a status line): every step in one chain, each tool call in its own box: label and tool name, then its input (code or diff), then its output on a shaded band (shading, not a dashed rule, separates input from output). Input and output each clipped to their first 5 lines, then "… +N lines".
+- Selection in level 2 lights the whole box (brighter fill, bright border); text inside is never inverted, so diffs stay legible.
+- Level 3 (tap a step): only that step's input and output, unclipped. Scrolling stays inside it and never moves to another step; back returns to level 2 on the same step. No deeper level.
 - Thinking steps: always shown (∴, no box), from the requested thinking summaries.
 - Subagents: their own steps listed inside their box.
 - Diffs (Edit steps): drawn by us from the old and new text in the stream: removed lines dim and struck, added lines bright and bold, unchanged lines mid. Later: a pair-programming mode that shows diffs inline in the conversation.
@@ -77,7 +79,7 @@ Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai
 
 ## The whole logic (updated 2026-12-01)
 - Swipe down/up: move through the current level. The cursor stops on each diggable item on the current page; when none are left, it jumps a whole page.
-- Dig (tap): on a status line, opens its steps; on a step, expands or collapses its output in place.
+- Dig (tap): on a status line, opens its steps (level 2); on a step, opens that step alone (level 3).
 - Back (double tap): pop one level. At the root it does nothing.
 - Errors (failed tool calls) are open by default.
 - Long lines wrap; never truncate with an ellipsis. No sideways scrolling.
