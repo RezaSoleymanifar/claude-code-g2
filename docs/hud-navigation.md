@@ -26,6 +26,25 @@ One prompt area at the bottom; every voice source appends to it; nothing is sent
 - Rings (decided 2026-12-01): one ring per job, easier on the mind. Even R1 navigates (touch tap, scroll, long press; about 4 days per charge). Pebble Index 01 ($75, battery lasts years) is the voice ring: not live; the Pebble app runs in "Webhook only" mode and posts audio plus its on-phone transcript to the box after each clip.
 - Rejected: OpenZilo Q ($169) as a single ring for both jobs. It is open and streams live audio, but has no touch surface (navigation by wrist motion through the phone) and lasts about 17 hours with motion sensing on.
 
+## Look and feel (decided 2026-12-01, from the phone demo)
+- One universal size everywhere, about 15 lines; conversation and steps alike. He changes it by asking Claude, never through UI.
+- His messages: full-width box. Claude's replies: plain text. Every step line and tool call: its own box; the selected one is inverted (solid green, black text) and its icon bounces once.
+- No empty lines between messages; a thin gap separates blocks. Even padding inside boxes; one left edge for boxed and plain text.
+- Fonts: Atkinson Hyperlegible Next for prose, Atkinson Hyperlegible Mono for code, smooth (16 greys).
+- Voice prompt: a box at the bottom; a mic icon shows while he talks.
+
+## Title line (decided 2026-12-01)
+- Conversation title plus its recency rank in its folder (1/n = newest).
+- Also shows notifications he opts into (a text message and the like). The Even Hub SDK gives apps no notification feed, so the Nothing Phone's notification listener feeds it.
+
+## Status line (decided 2026-12-01)
+- No box. Shows only the newest stream event, one at a time: thinking summary, a tool's short label, a subagent and its step count, plan progress, the reply being written, then result stats once. Then it collapses into its one-line summary.
+- It changes only when a new event arrives; no animation in between.
+- Dig shows every step in one chain, each with its input and a short output preview; a subagent digs into its own chain.
+
+## Stream options: always on (decided 2026-12-01)
+- Thinking summaries, partial messages (word by word), tool descriptions, subagent parent tagging, to-do events, result stats. Verify exact flag names when building.
+
 ## Universal message taxonomy (decided 2026-11-30)
 Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai, this fork) reduces to one shape, so the HUD is built on it and any client plugs in through an adapter:
 - Conversation = ordered turns. Turn = user message, then a run of two block kinds alternating:
