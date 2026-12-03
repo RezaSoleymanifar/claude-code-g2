@@ -132,7 +132,7 @@ Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai
 - Text drawn into four 288x144 image tiles (16-level grey PNG) renders correctly; four tiles draw in about 60 to 190 ms in the simulator.
 - Lines per screen, monospace, 1px line gap: 8px 32x115, 9px 28x115, 10px 26x96, 11px 24x82, 12px 22x82 (native firmware text: 10 lines).
 - So font size, line gap and margins are ours to set. Still to check: readability and draw time on the real glasses.
-- Demo: /home/claude/scratch/g2/frontend/imgdemo.html; swipe changes the font size.
+- Demo: demo/imgdemo.html; swipe changes the font size.
 
 ## Thinking (checked 2026-11-30)
 - Claude 5 models return thinking blocks empty by default ("omitted"). Asking for display "summarized" returns a readable summary; Claude Code's setting is showThinkingSummaries. So we show the real summary, no clipping. Verify it arrives in the CLI's stream-json on the box.
@@ -152,4 +152,11 @@ Add:
 
 ## Simulator (running on the box)
 - Even's simulator v0.9.5 under a virtual display, loading the fork's frontend (vite :5173) and backend (:8787), all bound to localhost.
-- Its automation API (:9898) sends up, down, click, double click, long press and returns 576x288 screenshots, so Claude can drive and check the HUD itself. Start script: ~/scratch/g2/sim-up.sh (claude user).
+- Its automation API (:9898) sends up, down, click, double click, long press and returns 576x288 screenshots, so Claude can drive and check the HUD itself. Runs as the box service g2-sim (claude user); code in demo/.
+
+## Concepts (visual record)
+- G2 HUD Simulator (claude.ai artifact, the main prototype): https://claude.ai/artifact/QU1LscJY2wXPfHqXNs9UV4
+- G2 Step Icons (icon sheet): https://claude.ai/artifact/27f5sUZqp1X2AQdxmLjqRf
+- G2 Claude Preview (first mockup, split layout, since dropped): https://claude.ai/artifact/H4ryNuseDDz5noRRxcpxdU
+- Screenshots of the simulator on real chats, and the demo's chat data: ~/data/cyborg/g2-concepts on the box (private: they show real chats, so they stay out of this public repo).
+- Demo code: demo/ (see demo/README.md).
