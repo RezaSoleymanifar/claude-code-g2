@@ -1,6 +1,6 @@
 # HUD navigation: dots, scroll, dig, back
 
-Reza's design, 2026-11-30. Mockups were built in chat.
+Reza's design, 2026-11-30. Mockups were built in chat. This note is the glasses DISPLAY only; everything behind it (sessions, streaming, stream options, the universal message shape, titles, labels, compaction, approvals) lives in the harness: ~/harness/DESIGN.md.
 
 ## Layout (one shared 576x288 display; updated 2026-12-01)
 - One full-width screen, no split: both eyes see the same image.
@@ -18,7 +18,7 @@ Reza's design, 2026-11-30. Mockups were built in chat.
 - Archive and pin are mirror toggles: archive (Active or Pinned to Archived, Archived back to Active); pin (to Pinned, Pinned back to Active). The chat leaves the folder he is in and he lands on the next most recent one there. No catalog screen: the catalog is invisible.
 - A third gesture steps through the folders.
 - Archived is searchable, same layout.
-- Titles: Claude Code's own session title; a hook re-titles every 10 messages, and only when the topic moved.
+- Titles, labels (Active, Pinned, Archived), archive and pin semantics: the harness owns them (~/harness/DESIGN.md); the glasses only show them.
 
 ## Voice input (decided 2026-12-01, revised same day)
 One prompt area at the bottom; every voice source appends to it; nothing is sent until he presses a send key. It grows as text arrives and keeps going down like the phone: no fixed-size box.
@@ -68,11 +68,6 @@ One prompt area at the bottom; every voice source appends to it; nothing is sent
 - Diffs (Edit steps): drawn by us from the old and new text in the stream: removed lines dim and struck, added lines bright and bold, unchanged lines mid. Later: a pair-programming mode that shows diffs inline in the conversation.
 - Code: syntax highlighting as brightness (keywords brightest, strings and numbers bright, punctuation dim, comments dimmest).
 
-## Stream options: always on (decided 2026-12-01)
-- Requested when the app starts Claude Code (claude -p with stream-json, or the Agent SDK): thinking summaries, partial messages (word by word), tool descriptions, subagent parent tagging, to-do events, result stats. Verify exact flag names when building.
-- Auto-compaction at 50% context (decided 2026-12-02): when a conversation's context use reaches 50%, the app compacts it automatically, earlier than Claude Code's own trigger, to keep replies sharp. The compaction shows as a step and the title's % drops.
-- Claude Code emits one JSON event per line as things happen, so the status line updates many times per response; reopening a chat replays its saved session file.
-
 ## Not built yet: rules, gaps and open decisions (from the 2026-12-01/02 design session)
 Nothing from Claude Code's output may be dropped. Two rules make that true:
 - Any event the HUD does not recognize still shows as a generic step (connector icon) with its raw text.
@@ -81,7 +76,7 @@ Nothing from Claude Code's output may be dropped. Two rules make that true:
 Events still to design:
 - Permission prompts and questions to him: a "waiting on you" step (raised-hand icon); how he answers from the ring is open.
 - Error notices (rate limits, interrupted or cancelled runs) and hook output.
-- Compaction: Claude Code compacts the conversation automatically (and on /compact); the stream sends a compact_boundary system message (trigger auto or manual, tokens before). Show it as a step and update the context % in the title.
+- Compaction (the harness compacts at 50%): the stream sends a compact_boundary message; show it as a step and update the context % in the title.
 - Background jobs and their updates.
 - Images inside tool results (show as an image tile).
 - Subagents: level 3 shows the agent's input and final output; its inner steps' outputs are not shown yet.
@@ -98,13 +93,6 @@ Device criteria (from the MIRA comparison, 2026-12-02): all-day battery at minim
 Known limits: claude.ai's own fonts are licensed and can't be used; emoji lose their color on the glasses, hence our own icons; smooth full-screen animation like Even's firmware UI is not available to apps.
 
 Demo note: the "G2 HUD Simulator" artifact uses partly reconstructed data (one chat is a hand-written recap; some edits that ran as scripts are shown as diffs). The real app shows Claude Code's actual events.
-
-## Universal message taxonomy (decided 2026-11-30)
-Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai, this fork) reduces to one shape, so the HUD is built on it and any client plugs in through an adapter:
-- Conversation = ordered turns. Turn = user message, then a run of two block kinds alternating:
-  - Text block: prose. Renders inline on the left.
-  - Step group: one self-updating line on the left covering everything between two text blocks (thinking and tool calls alike). Digging opens a flat chain of events on the right, updating live, like the phone app. A thinking event shows an excerpt. A tool call event digs deeper (its input, its output, and a subagent's own chain).
-- Failed steps are open by default.
 
 ## Gestures
 - Inputs: temple L and R and the R1 ring each report tap, double tap, swipe up/down, tagged by source; head motion (IMU) is available too.
@@ -133,9 +121,6 @@ Every Claude client (Messages API, Agent SDK, Claude Code stream-json, claude.ai
 - Lines per screen, monospace, 1px line gap: 8px 32x115, 9px 28x115, 10px 26x96, 11px 24x82, 12px 22x82 (native firmware text: 10 lines).
 - So font size, line gap and margins are ours to set. Still to check: readability and draw time on the real glasses.
 - Demo: demo/imgdemo.html; swipe changes the font size.
-
-## Thinking (checked 2026-11-30)
-- Claude 5 models return thinking blocks empty by default ("omitted"). Asking for display "summarized" returns a readable summary; Claude Code's setting is showThinkingSummaries. So we show the real summary, no clipping. Verify it arrives in the CLI's stream-json on the box.
 
 ## Fork study: keep, drop, add (2026-11-30)
 Keep (do not reinvent):
